@@ -10,6 +10,8 @@ Scaling is performed synchronously in three axes.
 
 The plugin has a built-in TransformActorInterface and dispatchers. They are triggered in four events: selection of the transformation mode and exit the mode, the beginning of the actor control and the end of the control.
 
+**The only actors that inherit the TransformActorInterface will be transformed **
+
 The following control steps are used:
 
 1. The type of transformation is selected. This can be done, for example, with a keyboard or a widget.

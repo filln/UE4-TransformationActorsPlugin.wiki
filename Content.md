@@ -1,5 +1,3 @@
-Welcome to the UE4-TransformActorsPlugin wiki!
-
 [Page1: General description. Installation. Use.](https://github.com/filln/UE4-TransformActorsPlugin/wiki/Page1:-General-description.-Installation.-Use.)
 
 [Page2: Description of methods and variables.](https://github.com/filln/UE4-TransformActorsPlugin/wiki/Page2:-Description-of-methods-and-variables.)

@@ -1,12 +1,12 @@
 # A general description. Installation. Usage. 
 ## Short description.
-The plugin is intended to transform (move, rotate, scale) the actors in the game. Transformations are controlled by the player. Transformation parameters depend mainly on the coordinates of the mouse cursor, ie control is performed by the mouse cursor.
+The plugin is intended to transform (move, rotate, scale) the actors in the game. Transformations are controlled by the player. Transformation parameters depend mainly on the coordinates of the mouse cursor and the value of keys on the keyboard, ie control is performed by the mouse cursor and (or) the keyboard.
 
-Moving is possible both in the screen plane (with the mouse cursor) and in depth (as a variant of the mouse wheel). As the character can move at transformations, it can "carry" an object with itself. 
+Moving is possible both in the screen plane (with the mouse cursor) and in depth (as a variant of the mouse wheel). As the character can move at transformations, it can "carry" an object with itself. When you control the keyboard you use a custom SceneComponent for axes of movement.
 
-Rotation is possible in four variants: Pitch and Yaw, Roll, Pitch, Yaw. You can set the SceneComponent, from which the axes of rotation will be taken. For example, the character's camera. If the component is not set, then the character's axes will be used.
+Rotation is possible in four variants: Pitch and Yaw, Roll, Pitch, Yaw for mouse cursor and Yaw, Roll, Pitch for keyboard. You can specify SceneComponent, from which axes of rotation will be taken. For example, the character's camera. If the component is not set, then the character's axes will be used.
 
-Scaling is performed synchronously in three axes.
+Scaling is performed simultaneously in three axes when controlling the mouse cursor and selectively when controlling the keyboard.
 
 The plugin has a built-in TransformActorInterface and dispatchers. They are triggered in four events: selection of the transformation mode and exit the mode, the beginning of the actor control and the end of the control.
 
@@ -21,6 +21,13 @@ If you click on the selected actor and move the cursor without releasing the mou
 If you click on the other actor, see step 2. 
 4. If you release the mouse button, the delegate and the interface method will be triggered. 
 5. Switching the transformation mode off. The delegate and the interface method are triggered. 
+
+When controlling the keyboard:
+1. Set PlayerController and PlayerPawn, select the GameAndUI mode to activate the mouse cursor.
+2. 2. The mouse cursor is the actor, tested on the interface, memorized. The corresponding interface methods and dispatchers are called up. 
+3. The keys are used to perform transformations.
+4. 4. Shutdown: Select the GameOnly mode, zero the variables, and call the appropriate dispatchers and interface methods.
+If desired, you can select the actor without the mouse cursor in some other way. Combinations of Basic Group methods allow this.
 
 ## Installation.
 When installing from Marketplace, select the version of Unreal Engine.
